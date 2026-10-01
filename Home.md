@@ -23,7 +23,6 @@
 - Comments address the code, never the author; all reviews in **English**
 - "LGTM" alone is only acceptable for tiny fixes
 - The **author** merges once approved and CI passes, then closes the issue
-- No PRs opened for review on the day of the Sprint Review (deadline: **Thursday 12:00**)
 Comment prefixes (use consistently):
  
 | Prefix | Meaning |
