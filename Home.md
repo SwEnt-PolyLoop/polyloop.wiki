@@ -111,7 +111,7 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
  
 | Sprint | Week of | Scrum Master | Product Owner | Sprint Goal |
 |---|---|---|---|---|
-| 1 |02.10-09.10 |Yacine |David | |
+| 1 |02.10-09.10 |Victor |David | |
 | 2 | | | | |
 | 3 | | | | |
 | 4 | | | | |
