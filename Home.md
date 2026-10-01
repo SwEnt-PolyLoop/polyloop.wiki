@@ -1,1 +1,127 @@
-Welcome to the polyloop wiki!
+# PolyLoop Team Organization
+ 
+**Team members:** Stefan · Yacine · Alexia · Diana · Victor · David · Adrien
+ 
+## 1. Code Review Process
+ 
+### What a good PR looks like
+ 
+- **One task, one PR**: linked to its GitHub issue (`Closes #<n>`), no unrelated changes bundled in
+- **Small and reviewable**: aim for under ~400 changed lines; split larger work (e.g. interface-first PR, then implementation)
+- **Tests included**: the feature and its tests land in the same PR
+- **CI green**: build, tests, lint and coverage checks pass before requesting review
+- **Clear description**: *what* changed, *why*, how to test it, screenshots for UI changes
+- **Meaningful commits**: small, frequent, with descriptive messages
+- **AI use acknowledged** wherever it contributed
+- Use a **Draft PR** to get early feedback on unfinished work
+### Review rules
+ 
+- At least **1 approving review** from a teammate before merging
+- Reviewers are assigned when the PR is opened; first response within **24h** (weekdays)
+- Read the **whole diff**; comment on design *and* implementation
+- Ask questions when something is unclear; leave positive comments too
+- Comments address the code, never the author; all reviews in **English**
+- "LGTM" alone is only acceptable for tiny fixes
+- The **author** merges once approved and CI passes, then closes the issue
+- No PRs opened for review on the day of the Sprint Review (deadline: **Thursday 12:00**)
+Comment prefixes (use consistently):
+ 
+| Prefix | Meaning |
+|---|---|
+| `Important:` | Must be addressed before merge |
+| `Question:` | Needs an answer; may or may not lead to a change |
+| `Suggestion:` | Optional improvement |
+| `Nitpick:` | Minor style issue, author's call |
+ 
+## 2. Merges & Conflict Protocol
+ 
+- **Pull `main` often**: rebase/merge `main` into your branch at least daily while working
+- **Announce risky changes** in the team channel *before* starting (shared files, data models, navigation, Firebase schema, Gradle config)
+- **Shared interfaces first**: agree on an interface in a small PR before building on it in parallel
+- **Never force-push to `main`**; `main` is branch-protected
+- **Broken `main` is top priority**: whoever notices it posts in the channel immediately; the author of the breaking PR fixes or reverts
+- Unresolvable disagreements go to the **SM**, who organizes a short separate discussion
+### If you hit a non-trivial conflict
+ 
+1. Don't resolve blindly; identify whose code conflicts (`git blame`)
+2. Ping that person in the team channel
+3. Resolve together (call / pair) if it touches logic, not just formatting
+4. Re-run tests locally before pushing the resolution
+## 3. Branch Naming Conventions
+ 
+Format: `<type>/<issue-number>-<short-description>` (lowercase, kebab-case). Delete branches after merging.
+ 
+| Type | Use for | Example |
+|---|---|---|
+| `feature/` | New functionality | `feature/12-qr-return-flow` |
+| `bugfix/` | Fixing a bug | `bugfix/34-deposit-rounding` |
+| `refactor/` | Code restructuring, no behavior change | `refactor/41-listing-viewmodel` |
+| `test/` | Adding/improving tests only | `test/45-dispute-repository` |
+| `docs/` | Documentation, wiki, README | `docs/50-architecture-diagram` |
+| `chore/` | CI, dependencies, build config | `chore/52-sonar-setup` |
+ 
+## 4. Stand-Up Meetings
+ 
+At least 2 stand-ups per week besides the Friday coach meeting, at least one in person. Max 15 minutes.
+ 
+| Meeting | Day | Time | Place / Link | Format |
+|---|---|---|---|---|
+| Stand-up #1 | Wednesday | 8:30 AM | Zoom | Online |
+| Stand-up #2 | Thursday | 1:30 PM | Rolex Bulles | In person |
+| Sprint Review / Retro / Planning | Friday | 3:00 PM | Rolex Bulles | In person |
+ 
+Each member answers:
+ 
+1. What did I do since the last stand-up?
+2. What will I do next?
+3. Is anything blocking me?
+Longer discussions happen **after** the stand-up with only the people concerned. The SM takes minutes using the course template.
+ 
+## 5. Time Budget
+ 
+Target: ~17h/week per person (indicative split for M1/M2):
+ 
+| Block | Hours/week |
+|---|---|
+| Implementation (coding, tests, reviews, estimation) | ~12h |
+| Team tasks (Figma, architecture, CI, QA, SM/PO) | ~3h |
+| Stand-ups & Scrum board | ~1h |
+| Friday meeting with coaches | ~1h |
+ 
+| Member | Budget/week | Known exceptions (exams, travel, ...) |
+|---|---|---|
+| Stefan | 17h | |
+| Yacine | 17h | |
+| Diana | 17h | |
+| Alexia | 17h | |
+| Victor | 17h | |
+| David | 17h | |
+| Adrien | 17h | |
+ 
+Exceptions are announced at Sprint Planning at the latest, so the Sprint workload can be adjusted. Estimated vs. actual time is logged on every issue.
+ 
+## 6. Scrum Master & Product Owner Rotation
+ 
+- Roles rotate **every Sprint**; SM and PO are always two different people
+- Rotation is shifted so that last Sprint's PO becomes the next Sprint's SM
+- SM and PO remain developers, with a reduced implementation load
+- Swaps are allowed if both people agree; update this table the same day
+**SM:** runs stand-ups and Friday ceremonies, takes minutes, makes sure reviews happen on time, removes impediments
+ 
+**PO:** maintains and prioritizes the Product Backlog, proposes the Sprint Goal
+ 
+| Sprint | Week of | Scrum Master | Product Owner | Sprint Goal |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
+| 9 | | | | |
+| 10 | | | | |
+| 11 | | | | |
+| 12 | | | | |
+ 
