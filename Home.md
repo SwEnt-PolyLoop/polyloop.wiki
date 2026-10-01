@@ -91,7 +91,7 @@ Target: ~17h/week per person (indicative split for M1/M2):
 | Member | Budget/week | Known exceptions (exams, travel, ...) |
 |---|---|---|
 | Stefan | 17h | |
-| Yacine | 17h | |
+| Yacine | 17h | wedding on sprint 1|
 | Diana | 17h | |
 | Alexia | 17h | |
 | Victor | 17h | |
