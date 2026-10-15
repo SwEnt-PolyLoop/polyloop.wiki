@@ -7,7 +7,7 @@
 ### What a good PR looks like
  
 - **One task, one PR**: linked to its GitHub issue (`Closes #<n>`), no unrelated changes bundled in
-- **Small and reviewable**: aim for under ~400 changed lines; split larger work (e.g. interface-first PR, then implementation)
+- **Small and reviewable**: aim for under ~800 changed lines; split larger work (e.g. interface-first PR, then implementation)
 - **Tests included**: the feature and its tests land in the same PR
 - **CI green**: build, tests, lint and coverage checks pass before requesting review
 - **Clear description**: *what* changed, *why*, how to test it, screenshots for UI changes
