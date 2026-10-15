@@ -65,8 +65,9 @@ At least 2 stand-ups per week besides the Friday coach meeting, at least one in 
  
 | Meeting | Day | Time | Place / Link | Format |
 |---|---|---|---|---|
-| Stand-up #1 | Wednesday | 8:30 AM | Zoom | Online |
-| Stand-up #2 | Thursday | 1:30 PM | Rolex Bulles | In person |
+| Stand-up #1 | Monday | 5:00 PM | GCa2455 | In person |
+| Stand-up #2 | Wednesday | 8:30 AM | Zoom | Online |
+| Stand-up #3 | Thursday | 1:30 PM | Rolex Bulles | In person |
 | Sprint Review / Retro / Planning | Friday | 3:00 PM | Rolex Bulles | In person |
  
 Each member answers:
@@ -89,7 +90,7 @@ Target: ~17h/week per person (indicative split for M1/M2):
  
 | Member | Budget/week | Known exceptions (exams, travel, ...) |
 |---|---|---|
-| Stefan | 17h | |
+| Stefan | 17h | travelling on spring 2|
 | Yacine | 17h | wedding on sprint 1|
 | Diana | 17h | |
 | Alexia | 17h | |
@@ -113,7 +114,7 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 |---|---|---|---|---|
 | 1 |02.10-09.10 |Victor |David | |
 | 2 |09.10-16.10 |David |Diana | |
-| 3 | | | | |
+| 3 |23.10-30.10 |Diana |Alexia | |
 | 4 | | | | |
 | 5 | | | | |
 | 6 | | | | |
