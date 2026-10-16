@@ -124,4 +124,9 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 | 10 | | | | |
 | 11 | | | | |
 | 12 | | | | |
+
+## 7. M1 APK
+
+Built from the ⁠ M1 ⁠ branch by the *Build APK* workflow:
+[Build APK run on M1](https://github.com/SwEnt-PolyLoop/polyloop/actions/runs/38863108610)
  
