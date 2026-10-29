@@ -115,7 +115,7 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 | 1 |02.10-09.10 |Victor |David | |
 | 2 |09.10-16.10 |David |Diana | |
 | 3 |23.10-30.10 |Diana |Alexia | |
-| 4 | | | | |
+| 4 |30.10-6.11 |Alexia |Yacine | |
 | 5 | | | | |
 | 6 | | | | |
 | 7 | | | | |
