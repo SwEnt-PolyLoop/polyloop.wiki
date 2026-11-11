@@ -130,3 +130,9 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 Built from the ⁠ M1 ⁠ branch by the *Build APK* workflow:
 [Build APK run on M1](https://github.com/SwEnt-PolyLoop/polyloop/actions/runs/38863108610)
  
+## 8. M2 design and architecture
+
+Updated on 11 Nov 2026 for the M2 deadline (Fri 13 Nov, 08:45).
+
+- **Figma "M2"** (view access for the coaches): [SwEnt-PolyLoop, page M2](https://www.figma.com/design/zIY3U7Iz20RxrVlxwa0fzB/SwEnt-PolyLoop?node-id=695-114). The page "Page 1" keeps the M1 version as it was.
+- **Architecture diagram** (state of `main`, dashed boxes are planned): [polyloop_architecture.png](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.png), editable source [polyloop_architecture.svg](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.svg), described in [docs/ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md).
