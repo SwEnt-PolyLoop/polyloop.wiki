@@ -136,3 +136,14 @@ Updated on 11 Nov 2026 for the M2 deadline (Fri 13 Nov, 08:45).
 
 - **Figma "M2"** (view access for the coaches): [SwEnt-PolyLoop, page M2](https://www.figma.com/design/zIY3U7Iz20RxrVlxwa0fzB/SwEnt-PolyLoop?node-id=695-114). The page "Page 1" keeps the M1 version as it was.
 - **Architecture diagram** (state of `main`, dashed boxes are planned): [polyloop_architecture.png](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.png), editable source [polyloop_architecture.svg](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.svg), described in [docs/ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md).
+
+## 9. Logo
+
+Added on 12 Nov 2026 ([#344](https://github.com/SwEnt-PolyLoop/polyloop/issues/344)).
+
+<img src="https://raw.githubusercontent.com/wiki/SwEnt-PolyLoop/polyloop/images/polyloop_logo.png" alt="PolyLoop logo" width="240">
+
+- **Logo**: "PolyLoop" in ink fading to PolyLoop red (`#E00000`), the "oo" of Loop drawn as one loop, on cream (`#F6F5F1`). Full size: [polyloop_logo.png](https://raw.githubusercontent.com/wiki/SwEnt-PolyLoop/polyloop/images/polyloop_logo.png).
+- **App icon**: the same logo as an adaptive icon (vector logo, cream background, and a one-colour layer for themed icons), in `app/src/main/res/drawable/ic_launcher_*.xml`. How it looks in each launcher shape:
+
+<img src="https://raw.githubusercontent.com/wiki/SwEnt-PolyLoop/polyloop/images/app_icon_shapes.png" alt="The app icon in round, squircle and square shapes, on light and dark wallpapers, and as a themed icon" width="480">
