@@ -129,6 +129,11 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 
 Built from the ⁠ M1 ⁠ branch by the *Build APK* workflow:
 [Build APK run on M1](https://github.com/SwEnt-PolyLoop/polyloop/actions/runs/38863108610)
+
+**M2 APK**: built on 12 Nov 2026 from the `M2` branch, i.e. `main` at commit [94bbc8e](https://github.com/SwEnt-PolyLoop/polyloop/commit/94bbc8e7f1f5e0774775fae59d526f5db0be1f17), after the last Sprint 5 merge, by the *Build APK* workflow:
+[Build APK run on M2](https://github.com/SwEnt-PolyLoop/polyloop/actions/runs/43321372951) (artifact `polyloop-apk`, available until 10 Feb 2027).
+
+Epics it shows: Profile and account (sign-up with a verified EPFL email, profile, edit profile), Listings (create with the in-app camera, Browse as a list or a map, search and filters), Rentals (request, My rentals, Rental detail), Messaging (one chat per rental, unread dot), Deposit negotiation (offer, counteroffer, accept or decline in the chat), Wallet (balance, history, 120 PP for each new user) and Disputes (direct settlement). Buttons whose feature is not built yet say "Not available yet".
  
 ## 8. M2 design and architecture
 
