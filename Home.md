@@ -90,7 +90,7 @@ Target: ~17h/week per person (indicative split for M1/M2):
  
 | Member | Budget/week | Known exceptions (exams, travel, ...) |
 |---|---|---|
-| Stefan | 17h | travelling on spring 2|
+| Stefan | 17h | travelling on sprint 2|
 | Yacine | 17h | wedding on sprint 1|
 | Diana | 17h | |
 | Alexia | 17h | |
@@ -117,7 +117,7 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 | 3 |23.10-30.10 |Diana |Alexia | |
 | 4 |30.10-6.11 |Alexia |Yacine | |
 | 5 |6.11-13.11 |Yacine |Adrien | |
-| 6 | | | | |
+| 6 |13.11-20.11 |Adrien |Stefan | |
 | 7 | | | | |
 | 8 | | | | |
 | 9 | | | | |
