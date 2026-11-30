@@ -118,8 +118,8 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 | 4 |30.10-6.11 |Alexia |Yacine | |
 | 5 |6.11-13.11 |Yacine |Adrien | |
 | 6 |13.11-20.11 |Adrien |Stefan | |
-| 7 | | | | |
-| 8 | | | | |
+| 7 |20.11-27.11|Stefan |Victor | |
+| 8 |27.11-4.12|Victor|David | |
 | 9 | | | | |
 | 10 | | | | |
 | 11 | | | | |
