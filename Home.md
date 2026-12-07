@@ -135,9 +135,11 @@ Built from the ⁠ M1 ⁠ branch by the *Build APK* workflow:
 
 Epics it shows: Profile and account (sign-up with a verified EPFL email, profile, edit profile), Listings (create with the in-app camera, Browse as a list or a map, search and filters), Rentals (request, My rentals, Rental detail), Messaging (one chat per rental, unread dot), Deposit negotiation (offer, counteroffer, accept or decline in the chat), Wallet (balance, history, 120 PP for each new user) and Disputes (direct settlement). Buttons whose feature is not built yet say "Not available yet".
  
-## 8. M2 design and architecture
+## 8. Design and architecture (M2, M3)
 
-Updated on 11 Nov 2026 for the M2 deadline (Fri 13 Nov, 08:45).
+Updated on 11 Nov 2026 for the M2 deadline (Fri 13 Nov, 08:45), and on 7 Dec 2026 with the M3 Figma page ([#687](https://github.com/SwEnt-PolyLoop/polyloop/issues/687)).
+
+- **Figma "M3"** (the current design, updated with the app): [SwEnt-PolyLoop, page M3](https://www.figma.com/design/zIY3U7Iz20RxrVlxwa0fzB/SwEnt-PolyLoop?node-id=914-260). It was the page "Main", started from M2 on 25 Nov; its note "M3 · what changed" lists every change since M2.
 
 - **Figma "M2"** (view access for the coaches): [SwEnt-PolyLoop, page M2](https://www.figma.com/design/zIY3U7Iz20RxrVlxwa0fzB/SwEnt-PolyLoop?node-id=695-114). The page "Page 1" keeps the M1 version as it was.
 - **Architecture diagram** (state of `main`, dashed boxes are planned): [polyloop_architecture.png](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.png), editable source [polyloop_architecture.svg](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.svg), described in [docs/ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md).
