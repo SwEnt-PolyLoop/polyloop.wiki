@@ -1,6 +1,10 @@
 # PolyLoop Team Organization
  
 **Team members:** Stefan · Yacine · Alexia · Diana · Victor · David · Adrien
+
+**The hard parts, explained:**
+- [Agentic pipeline](Agentic-pipeline): the coding agents we use, where their rules live, the issue → branch → PR → review loop, how AI use is disclosed, and what a human checks before merging.
+- [Money flow of a rental](Money-flow): where the PolyPoints go at each step of a rental (request, negotiation, deposit, pickup, late fees, lost items, settlement) and which Cloud Function moves them.
  
 ## 1. Code Review Process
  
@@ -48,16 +52,17 @@ Comment prefixes (use consistently):
 4. Re-run tests locally before pushing the resolution
 ## 3. Branch Naming Conventions
  
-Format: `<type>/<issue-number>-<short-description>` (lowercase, kebab-case). Delete branches after merging.
+Format: `<type>/<issue-number>-<short-description>` (lowercase, kebab-case), as in [`AGENTS.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/AGENTS.md). The types are those of the [Conventional Commits](https://www.conventionalcommits.org/) we use for commit messages. Delete branches after merging.
  
 | Type | Use for | Example |
 |---|---|---|
-| `feature/` | New functionality | `feature/12-qr-return-flow` |
-| `bugfix/` | Fixing a bug | `bugfix/34-deposit-rounding` |
-| `refactor/` | Code restructuring, no behavior change | `refactor/41-listing-viewmodel` |
-| `test/` | Adding/improving tests only | `test/45-dispute-repository` |
-| `docs/` | Documentation, wiki, README | `docs/50-architecture-diagram` |
-| `chore/` | CI, dependencies, build config | `chore/52-sonar-setup` |
+| `feat/` | New functionality | `feat/664-browse-distance-filter` |
+| `fix/` | Fixing a bug | `fix/667-amount-error-message` |
+| `refactor/` | Code restructuring, no behavior change | `refactor/154-firestore-helpers` |
+| `test/` | Adding/improving tests only | `test/580-rental-flow-end-to-end` |
+| `docs/` | Documentation, wiki, README | `docs/687-link-figma-m3` |
+| `build/` | Build config, Gradle, the APK workflow | `build/275-maps-key-in-apk` |
+| `chore/` | CI, dependencies, clean-ups | `chore/334-parallel-ci` |
  
 ## 4. Stand-Up Meetings
  
