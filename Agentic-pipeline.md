@@ -104,7 +104,7 @@ AI use is always visible, in the code, on GitHub and in the history:
 | --- | --- |
 | **Source files** | A first-line comment `// Made with Claude.` (a file an agent created) or `// Edited with Claude.` (a file an agent changed); `<!-- … -->` in XML and Markdown, `#` in YAML. More than 470 files in the repo carry one. |
 | **GitHub texts** | Every text an agent writes or helps write on GitHub (PR descriptions, reviews and each inline comment, issues, comments) ends with one line: `🤖 Co-authored by [Claude Code](https://claude.com/claude-code)`. |
-| **Commits** | `AGENTS.md` asks that commit messages carry no `Co-authored-by` or "generated with" line: AI use is disclosed by the file headers and the PR text, not by the commits. The rule is not followed everywhere yet. As of 7 Dec 2026, 11 commits on `main` carry a `Co-authored-by: Claude` trailer, 10 of them made after the rule was added on 18 Nov 2026 (#457), and some open PRs add more, which a squash merge copies onto `main`. These trailers hide nothing, since they disclose AI use too, but they break the team's rule. New commits should not add one, and reviewers check for it before merging (section 5). |
+| **Commits** | A commit an agent helped write may end with a `Co-authored-by: Claude <noreply@anthropic.com>` trailer, and a squash merge keeps it on `main`; commits carry no "generated with" line. `AGENTS.md` allows the trailer since 9 Dec 2026 (#764); it forbade it before, so older commits on `main` mix both. |
 
 ## 5. What a human must check before merging
 
@@ -132,7 +132,7 @@ The agent plans, acts and observes; **the human reviews the diff and owns every 
 **Docs and disclosure**
 - [ ] `ARCHITECTURE.md` and `SCREENS.md` describe the new behaviour, in the same PR.
 - [ ] The files and the PR carry the AI disclosure (section 4).
-- [ ] No commit in the PR adds a `Co-authored-by` or "generated with" line (`AGENTS.md`); if one does, the author removes it before the squash merge.
+- [ ] No commit in the PR adds a "generated with" line (`AGENTS.md`).
 - [ ] No secret, key or local file is committed.
 
 **Gates**
