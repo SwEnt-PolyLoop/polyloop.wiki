@@ -23,8 +23,8 @@ All of them are in the repository, reviewed in PRs like the code, so every agent
 | [`AGENTS.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/AGENTS.md) | **The rules for every agent (and human).** The app, the rules that must never be broken (money only in Cloud Functions, camera-only photos, offline mode…), the architecture rules (MVVM, no Firebase in ViewModels, one repository per feature), the definition of done, the test conventions, how to work (one issue per PR, branch and commit names, AI disclosure), and what to never do or ask first. |
 | [`CLAUDE.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/CLAUDE.md) | Claude Code's entry point. It holds no rules of its own: it imports `AGENTS.md`, `docs/ARCHITECTURE.md` and `docs/SCREENS.md`, so Claude Code has them before it writes a line. Edit `AGENTS.md`, never this file. |
 | [`docs/ARCHITECTURE.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md), [`docs/SCREENS.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/SCREENS.md) | **The source of truth** for the architecture, the product rules, the Firestore schema, every Cloud Function and every screen. An agent reads them before coding and updates them in the same PR when the behaviour changes. |
-| [`docs/agents/issue-tracker.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/agents/issue-tracker.md) | How agents use GitHub Issues through the `gh` CLI: create, read, list, sub-issues, comments, labels. |
-| [`docs/agents/domain.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/agents/domain.md) | How agents use the domain docs: read `GLOSSARY.md` and the ADRs first, use the glossary's terms, and flag a conflict with an ADR instead of silently overriding it. |
+| [`docs/agents/issue-tracker.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/agents/issue-tracker.md) | How agents use GitHub Issues through the `gh` CLI (create, read, list, sub-issues, comments, labels), and the board's rules: the fields, `Actual Time` on every closed task, and closing a user story when its last task closes. |
+| [`docs/agents/domain.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/agents/domain.md) | How agents use the domain docs: read `GLOSSARY.md` and the ADRs first, use the glossary's terms, and flag a conflict with an ADR instead of silently overriding it. It also says where the rules of each core concept live (rental statuses, late fees, lost items, reviews, disputes). |
 | [`GLOSSARY.md`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/GLOSSARY.md), [`docs/adr/`](https://github.com/SwEnt-PolyLoop/polyloop/tree/main/docs/adr) | The project's vocabulary, and the decisions agreed by the team (one ADR per decision). |
 
 The most important rule in `AGENTS.md` is the first one: **an agent does not make design or technical decisions on its own.** If something it needs is not in `docs/`, or the docs are ambiguous, it stops and asks. The "Not decided yet" list at the end of `ARCHITECTURE.md` names the known gaps.
@@ -63,7 +63,7 @@ flowchart LR
 From the definition of done in `AGENTS.md`:
 
 1. `./gradlew ktfmtFormat`, then `./gradlew ktfmtCheck` and `./gradlew check` (build, lint, unit tests);
-2. `./gradlew connectedCheck jacocoTestReport` with an emulator running, for the UI and instrumented tests;
+2. `./gradlew connectedCheck jacocoTestReport` with an Android emulator and the Firebase emulators running (`--only auth,firestore,storage,functions`, the Functions built first), for the UI and instrumented tests;
 3. for Cloud Functions, in `functions/`: `npm run lint` and `firebase emulators:exec --only firestore "npm test"`.
 
 **All new code comes with tests.** ViewModel tests use fake repositories (`Fake<Name>Repository`), not mocks; Compose tests find nodes by the test tags in `C.Tag`; Cloud Functions tests run on the Firestore emulator and never call an external API.
@@ -81,7 +81,7 @@ The workflow [`ci.yml`](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/.gi
 | Job | What it runs |
 | --- | --- |
 | **Checks** | `ktfmtCheck`, `assemble lint`, `check` (unit tests, Robolectric) |
-| **Instrumented tests** (2 shards) | `connectedCheck` on an API 34 emulator, with the Firebase Auth, Firestore and Storage emulators running |
+| **Instrumented tests** (2 shards) | `connectedCheck` on an API 34 emulator, with the Firebase Auth, Firestore, Storage and Functions emulators running (the Functions built first) |
 | **Cloud Functions** | `npm ci`, `npm run lint`, `npm run build`, and the Jest tests on the Firestore emulator |
 | **CI** | Fails if Checks or the instrumented tests failed; otherwise builds the coverage report (`jacocoTestReport`) and sends it to SonarCloud |
 
