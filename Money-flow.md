@@ -163,7 +163,7 @@ The deposit left after late fees, `D − lateFees`, is settled by one shared ste
 | The lender answers "Item is fine" after the return scan | `confirmReturnOk` | All of it back to the borrower: row `DEPOSIT_RELEASED` at `deposit_released_<rentalId>` |
 | Both agree on a split in direct settlement | `acceptSplit` | Split: the borrower's share **rounded down**, the lender gets the rest; one `DEPOSIT_SPLIT` row at `deposit_split_<rentalId>` for each side that receives PolyPoints |
 | Both accept Gemini's proposed split | `acceptLlmProposal` | Split, as above |
-| A court ruling | not built yet | The deposit stays held |
+| An admin decides the split, after the LLM proposal is rejected (admin review) | not built yet (#748) | The deposit stays held until the admin decides |
 
 Example of the rounding: 50% of 33 PP gives 16 PP to the borrower and 17 PP to the lender, so the shares always add up to the deposit. The rental becomes `CLOSED`, with `closedAt` set to the server's time.
 
