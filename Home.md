@@ -8,6 +8,7 @@
 - [Scheduled jobs](Scheduled-jobs): the five Cloud Functions that run on a timer, the pattern they share (sweep, transaction, fixed ids) and how to add one.
 - [Disputes](Disputes): how a damaged item's deposit is split, from direct settlement to Gemini's proposal and the admin's decision, and how races between the two phones are handled.
 - [End-to-end tests](End-to-end-tests): how the whole app is tested on the Firebase emulators, what is real and what is seeded, and how to write a reliable test.
+- [What we found difficult](What-we-found-difficult): the hardest parts of building PolyLoop as a team (Security Rules, navigation, offline and slow networks, late edge cases, flaky tests, server-side logic, working in parallel) and how we dealt with them.
  
 ## 1. Code Review Process
  
