@@ -5,6 +5,9 @@
 **The hard parts, explained:**
 - [Agentic pipeline](Agentic-pipeline): the coding agents we use, where their rules live, the issue → branch → PR → review loop, how AI use is disclosed, and what a human checks before merging.
 - [Money flow of a rental](Money-flow): where the PolyPoints go at each step of a rental (request, negotiation, deposit, pickup, late fees, lost items, settlement) and which Cloud Function moves them.
+- [Scheduled jobs](Scheduled-jobs): the five Cloud Functions that run on a timer, the pattern they share (sweep, transaction, fixed ids) and how to add one.
+- [Disputes](Disputes): how a damaged item's deposit is split, from direct settlement to Gemini's proposal and the admin's decision, and how races between the two phones are handled.
+- [End-to-end tests](End-to-end-tests): how the whole app is tested on the Firebase emulators, what is real and what is seeded, and how to write a reliable test.
  
 ## 1. Code Review Process
  
