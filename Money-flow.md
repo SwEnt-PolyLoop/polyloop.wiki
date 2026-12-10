@@ -82,7 +82,7 @@ The rental stays `REQUESTED` during the negotiation.
 
 ### 4.3 A request that ends without a rental: the price comes back
 
-Every decline and every cancel of a request goes through the same steps (`decline()` in `functions/src/negotiation.ts`, and `functions/src/wallet.ts`):
+Every decline and every cancel of a request goes through the same steps (`decline()` in `functions/src/negotiation/negotiation.ts`, and `functions/src/wallet/wallet.ts`):
 
 | Trigger | Function |
 | --- | --- |
@@ -156,14 +156,14 @@ In all, the lender receives exactly the deposit.
 
 ### 4.9 Closing: the deposit is settled
 
-The deposit left after late fees, `D − lateFees`, is settled by one shared step (`writeDepositSettlement` in `functions/src/wallet.ts`), inside the Function that closes the rental:
+The deposit left after late fees, `D − lateFees`, is settled by one shared step (`writeDepositSettlement` in `functions/src/wallet/wallet.ts`), inside the Function that closes the rental:
 
 | How the rental closes | Function | Where the deposit left goes |
 | --- | --- | --- |
 | The lender answers "Item is fine" after the return scan | `confirmReturnOk` | All of it back to the borrower: row `DEPOSIT_RELEASED` at `deposit_released_<rentalId>` |
 | Both agree on a split in direct settlement | `acceptSplit` | Split: the borrower's share **rounded down**, the lender gets the rest; one `DEPOSIT_SPLIT` row at `deposit_split_<rentalId>` for each side that receives PolyPoints |
 | Both accept Gemini's proposed split | `acceptLlmProposal` | Split, as above |
-| An admin decides the split, after the LLM proposal is rejected (admin review) | not built yet (#748) | The deposit stays held until the admin decides |
+| An admin decides the split, after the LLM proposal is rejected (admin review) | `applyAdminDecision` | Split, as above, and stores `adminDecision` on the dispute |
 
 Example of the rounding: 50% of 33 PP gives 16 PP to the borrower and 17 PP to the lender, so the shares always add up to the deposit. The rental becomes `CLOSED`, with `closedAt` set to the server's time.
 
@@ -186,14 +186,14 @@ The borrower paid 60 PP for the rental and 22 PP of late fees (120 − 38 = 82),
 
 | Part | Files |
 | --- | --- |
-| Wallet steps shared by every Function (read, funds check, holds, releases, settlement) | `functions/src/wallet.ts` |
-| Request, offer, counteroffer, accept, decline, expiry | `functions/src/requestRental.ts`, `negotiation.ts`, `makeOffer.ts`, `respondToOffer.ts`, `declineRequest.ts`, `expireOffers.ts`, `rentalRules.ts` |
-| Pickup payment | `functions/src/confirmHandover.ts`, `payLender.ts` |
-| Cancelling | `functions/src/cancel.ts`, `cancelRental.ts`, `autoCancelRentals.ts` |
-| Late fees and lost items | `functions/src/lateFees.ts`, `chargeLateFees.ts` |
-| Closing | `functions/src/confirmReturnOk.ts`, `acceptSplit.ts`, `acceptLlmProposal.ts` |
-| Tests (Jest, on the Firestore emulator) | `functions/test/` and the older `functions/src/*.test.ts` |
+| Wallet steps shared by every Function (read, funds check, holds, releases, settlement) | `functions/src/wallet/wallet.ts` |
+| Request, offer, counteroffer, accept, decline, expiry | `functions/src/rental/requestRental.ts`, `functions/src/negotiation/` (`negotiation.ts`, `makeOffer.ts`, `respondToOffer.ts`, `declineRequest.ts`, `expireOffers.ts`), `functions/src/shared/rentalRules.ts` |
+| Pickup payment | `functions/src/handover/confirmHandover.ts`, `functions/src/wallet/payLender.ts` |
+| Cancelling | `functions/src/rental/` (`cancel.ts`, `cancelRental.ts`, `autoCancel.ts`, `autoCancelRentals.ts`) |
+| Late fees and lost items | `functions/src/rental/` (`lateFees.ts`, `chargeLateFees.ts`, `lostItem.ts`) |
+| Closing | `functions/src/handover/confirmReturnOk.ts`, `functions/src/dispute/` (`acceptSplit.ts`, `acceptLlmProposal.ts`, `applyAdminDecision.ts`, `adminDecision.ts`) |
+| Tests (Jest, on the Firestore emulator) | `functions/test/<feature>/` (mirroring `functions/src/<feature>/`, shared fixtures in `functions/test/fixtures/`) |
 | The app side (read-only wallet, recharges through the Function) | `app/src/main/java/com/swent/polyloop/model/wallet/` |
 
 ---
-_Page written with the help of Claude Code, from `docs/ARCHITECTURE.md` and the code in `functions/src/` on `main`, as of 7 Dec 2026._
+_Page written with the help of Claude Code, from `docs/ARCHITECTURE.md` and the code in `functions/src/` on `main`, as of 10 Dec 2026._
