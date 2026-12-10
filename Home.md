@@ -125,8 +125,8 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 | 6 |13.11-20.11 |Adrien |Stefan | |
 | 7 |20.11-27.11|Stefan |Victor | |
 | 8 |27.11-4.12|Victor|David | |
-| 9 | | | | |
-| 10 | | | | |
+| 9 |4.12-11.12|David|Yacine| |
+| 10 |11.12-18.12|Yacine|Diana| |
 | 11 | | | | |
 | 12 | | | | |
 
