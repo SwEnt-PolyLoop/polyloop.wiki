@@ -143,7 +143,7 @@ Exceptions are announced at Sprint Planning at the latest, so the Sprint workloa
 
 ## 7. Releases & APKs
 
-**M3 APK** *(11 Dec 2026)*: release [v1.0.0](https://github.com/SwEnt-PolyLoop/polyloop/releases/tag/v1.0.0) (`polyloop-v1.0.0.apk`), built from `main` at commit [2530fdc](https://github.com/SwEnt-PolyLoop/polyloop/commit/2530fdce917e2c7747ca565550f2b1bd5eae9584), after the last Sprint 9 merge, and published under [GitHub Releases](https://github.com/SwEnt-PolyLoop/polyloop/releases/latest) by the *Build APK* workflow (`.github/workflows/apk.yml`) with the Google Maps API key and fixed debug signing certificate.
+**M3 APK** *(11 Dec 2026)*: release [v1.0.1](https://github.com/SwEnt-PolyLoop/polyloop/releases/tag/v1.0.1) (`polyloop-v1.0.1.apk`), built from `main` at commit [eb52bdf](https://github.com/SwEnt-PolyLoop/polyloop/commit/eb52bdf073c12c3f54d82dfe60b58069bcc7f487), after the last Sprint 9 merge, and published under [GitHub Releases](https://github.com/SwEnt-PolyLoop/polyloop/releases/latest) by the *Build APK* workflow (`.github/workflows/apk.yml`) with the Google Maps API key and fixed debug signing certificate.
 
 Epics it includes beyond M2: full Pickup & Return handover (in-app camera condition photos with back/front camera switch, WorkManager offline upload queue, QR code generation and scanning, offline pickup scan queueing, `ServerClock`), return inspection ("Item is fine" / "Flag damage"), automated late fees and 3-day lost-item handling, 5-star Profile reviews, Listing edit/unpublish/delete (10-listing cap), Browse distance filter, Wallet recharge, AI dispute proposals via Gemini on Vertex AI, Admin review queue & final decision, and unsaved-changes `LeaveGuard`.
 
