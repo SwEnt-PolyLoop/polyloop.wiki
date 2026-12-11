@@ -57,7 +57,7 @@ Handover windows ("Start Pickup", "Start Return", condition photo capture) and o
 
 - **Server as sole authority:** every state transition and PolyPoints transfer happens inside a Firestore transaction in a Cloud Function. If two phones act concurrently (for example, both parties act on a dispute or a second admin decides first), the transaction rejects the loser with a typed `failed-precondition` reason (`STAGE_CHANGED`, `PROPOSAL_CHANGED`, `RENTAL_CHANGED`) rather than overwriting state.
 - **Idempotent writes:** every money-moving or state-changing callable uses deterministic IDs (e.g., `deposit_held_<rentalId>`, `recharge_<requestId>`, `{uid}_PICKUP_{n}`) or checks current state inside its transaction, so retrying after a dropped response never double-charges or duplicates a handover.
-- **Unreachable servers:** when Android reports a network but Firestore never replies, screens time out waiting rather than spinning forever and surface a clear retry error.
+- **Unreachable servers:** when Android reports a network but Firestore never replies, the Wallet screen and the Reviews card of a profile stop waiting after 10 seconds and show a clear retry error. The Dispute screen has no such timeout yet: opened on a dispute the phone has never read, it keeps loading until the server answers (see `docs/SCREENS.md`).
 
 ## Where things live and how they are tested
 

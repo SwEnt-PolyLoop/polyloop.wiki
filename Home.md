@@ -3,7 +3,7 @@
 **Team members:** Stefan · Yacine · Alexia · Diana · Victor · David · Adrien
 
 **Start here (new to the repo?):**
-1. [README](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/README.md) — product overview, Maps key, local Firebase emulators, and Cloud Functions setup.
+1. [README](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/README.md) — product overview, architecture, key components, setup (Maps key, local Firebase emulators, Cloud Functions), tests and contributing.
 2. [ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md) & [SCREENS.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/SCREENS.md) — source of truth for layers, data model, product rules, and every screen.
 3. [AGENTS.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/AGENTS.md) & [Agentic pipeline](Agentic-pipeline) — coding rules, Definition of Done, and how our team uses AI agents safely.
 4. [GLOSSARY.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/GLOSSARY.md) & [docs/adr/](https://github.com/SwEnt-PolyLoop/polyloop/tree/main/docs/adr) — shared terminology and architectural decisions.
