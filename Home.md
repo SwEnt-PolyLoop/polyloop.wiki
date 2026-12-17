@@ -162,7 +162,7 @@ Updated on 11 Nov 2026 for the M2 deadline (Fri 13 Nov, 08:45), and on 7–11 De
 - **Figma "M3"** (the current design, updated with the app): [SwEnt-PolyLoop, page M3](https://www.figma.com/design/zIY3U7Iz20RxrVlxwa0fzB/SwEnt-PolyLoop?node-id=914-260). It was the page "Main", started from M2 on 25 Nov; its note "M3 · what changed" lists every change since M2.
 
 - **Figma "M2"** (view access for the coaches): [SwEnt-PolyLoop, page M2](https://www.figma.com/design/zIY3U7Iz20RxrVlxwa0fzB/SwEnt-PolyLoop?node-id=695-114). The page "Page 1" keeps the M1 version as it was.
-- **Architecture diagram** (state of `main`, M3, 11 Dec 2026; dashed boxes are planned): [polyloop_architecture.png](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.png), editable source [polyloop_architecture.svg](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.svg), described in [docs/ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md).
+- **Architecture diagram** (state of `main`, 17 Dec 2026; dashed boxes are planned): [polyloop_architecture.png](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.png), editable source [polyloop_architecture.svg](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/architecture/polyloop_architecture.svg), described in [docs/ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md).
 
 ## 9. Logo
 

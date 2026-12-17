@@ -1,14 +1,15 @@
 # Scheduled jobs
 
-Some changes happen with nobody pressing a button: an account is never verified, an offer is never answered, a dispute is never settled, an item never comes back. Five Cloud Functions run on a timer to finish that work. This page explains the pattern they share and why, so that a new job follows it. The exact rules of each job are in [ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md#technical-choices); where the PolyPoints go (late fees, lost items, offers that expire) is in [Money flow](Money-flow).
+Some changes happen with nobody pressing a button: an account is never verified, an offer is never answered, a dispute is never settled, an item never comes back. Six Cloud Functions run on a timer to finish that work. This page explains the pattern they share and why, so that a new job follows it. The exact rules of each job are in [ARCHITECTURE.md](https://github.com/SwEnt-PolyLoop/polyloop/blob/main/docs/ARCHITECTURE.md#technical-choices); where the PolyPoints go (late fees, lost items, offers that expire) is in [Money flow](Money-flow).
 
-## The five jobs
+## The six jobs
 
 | Job | When (Zurich time) | What it does | Code (`functions/src/`) |
 |---|---|---|---|
 | `deleteExpiredSignUpsEvery5Minutes` | every 5 minutes | Deletes the Auth accounts not verified in time | `profile/deleteExpiredSignUps.ts`, `profile/expiredSignUps.ts` |
 | `expireOffers` | every hour | Declines the rentals whose offer expired, and the requests with no offer on their first day; gives the held price back | `negotiation/expireOffers.ts`, `negotiation/negotiation.ts` |
-| `autoCancelRentals` | every hour | From noon on the pickup day, cancels an accepted rental whose item is not back from the previous rental; gives the price and the deposit back | `rental/autoCancelRentals.ts`, `rental/autoCancel.ts` |
+| `autoCancelRentals` | every hour | From noon on the pickup day, cancels an accepted rental whose item is not back from the previous rental, and gives the price and the deposit back; then cancels the **missed pickups** (an accepted rental nobody picked up, from the second day after its pickup day), pays the lender the rental price and gives the deposit back (#819) | `rental/autoCancelRentals.ts`, `rental/autoCancel.ts` |
+| `closeUncheckedReturns` | every hour | Closes a returned rental whose lender has not answered the return check within 48 hours of the return scan, as if they had answered "Item is fine": the deposit, less late fees, goes back to the borrower (#827) | `handover/closeUncheckedReturnsJob.ts`, `handover/returnCheckDeadline.ts` |
 | `escalateDisputes` | every hour | Moves a dispute still in direct settlement after 30 days to the LLM proposal (see [Disputes](Disputes)) | `dispute/escalateDisputes.ts`, `dispute/dispute.ts` |
 | `chargeLateFees` | 00:00 and 01:00 | Marks late rentals overdue, charges one fee per late day, and from late day 4 marks the item lost | `rental/chargeLateFees.ts`, `rental/lateFees.ts`, `rental/lostItem.ts` |
 
@@ -17,8 +18,8 @@ Some changes happen with nobody pressing a button: an account is never verified,
 Every job that changes Firestore is built the same way:
 
 1. **The `onSchedule` wrapper** (a few lines): calls the sweep with `getFirestore()` and `new Date()`, then logs how many documents it changed and how many failed. No logic of its own. `expireOffers` runs its two sweeps side by side (`runExpirySweeps`), so one failed query does not stop the other.
-2. **The sweep** (`chargeOverdueRentals`, `escalateOverdueDisputes`, `expireOverdueOffers` and `expireUnansweredRequests`, `autoCancelBlockedRentals`): one query, a filter in the code, then `runSweep` (`shared/sweep.ts`) on the documents found.
-3. **The per-document step** (`chargeRentalLateFees`, `escalateIfOverdue`, `expireOffer`, `expireRequest`, `autoCancelRental`): one transaction that reads the document again, checks it again and writes. It returns `true` if it changed something.
+2. **The sweep** (`chargeOverdueRentals`, `escalateOverdueDisputes`, `expireOverdueOffers` and `expireUnansweredRequests`, `autoCancelBlockedRentals` and `cancelMissedPickups`, `closeUncheckedReturns`): one query, a filter in the code, then `runSweep` (`shared/sweep.ts`) on the documents found.
+3. **The per-document step** (`chargeRentalLateFees`, `escalateIfOverdue`, `expireOffer`, `expireRequest`, `autoCancelRental`, `cancelMissedPickup`, `closeUncheckedReturn`): one transaction that reads the document again, checks it again and writes. It returns `true` if it changed something.
 
 `now` and the per-document step are parameters of the sweep, so a test sets the time it needs and can pass a step that fails, without waiting for a real schedule.
 
@@ -38,7 +39,7 @@ Each sweep queries a single field (`status in [ACTIVE, OVERDUE]`, `status == ACC
 ### Idempotent: running twice changes nothing
 A job may run twice for the same work: the 1 a.m. second chance after a midnight run that half failed, or two runs overlapping. (No job sets `retryConfig`, so Cloud Scheduler itself does not retry a failed run.) Two ideas make a second run harmless:
 
-- **The job moves the document out of the status it queries**: `ACCEPTED` → `CANCELLED`, `OVERDUE` → `LOST`, `SETTLE` → `LLM_PROPOSAL`. The next run does not find it any more.
+- **The job moves the document out of the status it queries**: `ACCEPTED` → `CANCELLED`, `RETURNED` → `CLOSED`, `OVERDUE` → `LOST`, `SETTLE` → `LLM_PROPOSAL`. The next run does not find it any more.
 - **Every write that moves money has a fixed id**, looked for in the same transaction: a late fee is the lender's history row `late_fee_<rentalId>_<day>`, the rest of the deposit of a lost item `deposit_forfeited_<rentalId>`. If the row exists, that money already moved.
 
 Decide from the row itself, never from a running total: the row *is* the payment, so checking it can never disagree with the money moved, and it says which day was paid. The rental's `lateFees` total is kept, but only to cap the next fee at the deposit left.
@@ -62,7 +63,7 @@ A new late day starts at midnight, so that is when its fee is due; an hourly run
 
 ## Testing a job
 
-The tests run on the Firestore emulator, in `functions/test/`: `rental/lateFees.test.ts`, `rental/lostItem.test.ts` (shared fixtures in `fixtures/lateFeeFixtures.ts`), `rental/autoCancel.test.ts`, `negotiation/expireOffers.test.ts`, `dispute/escalateDisputes.test.ts`, `profile/expiredSignUps.test.ts`. Run them in `functions/` with `firebase emulators:exec --only firestore "npm test"`, as CI does.
+The tests run on the Firestore emulator, in `functions/test/`: `rental/lateFees.test.ts`, `rental/lostItem.test.ts` (shared fixtures in `fixtures/lateFeeFixtures.ts`), `rental/autoCancel.test.ts`, `rental/missedPickup.test.ts`, `handover/returnCheckDeadline.test.ts`, `negotiation/expireOffers.test.ts`, `dispute/escalateDisputes.test.ts`, `profile/expiredSignUps.test.ts`. Run them in `functions/` with `firebase emulators:exec --only firestore "npm test"`, as CI does.
 
 Each job tests at least:
 - the day before: nothing happens;
@@ -87,6 +88,5 @@ These cases are open in [ARCHITECTURE.md, "Not decided yet"](https://github.com/
 
 - **A return scanned offline**: today no return scan is queued, so the server sees it when it happens. Once it is, a return scanned on time but synced after midnight would be charged a late day.
 - **A lost item that comes back** stays `LOST`, and the deposit stays with the lender.
-- **The listing of a lost item** can still be requested; `autoCancelRentals` then cancels each accepted rental of it from noon on its pickup day.
-- **Nobody shows up on the pickup day**: the rental stays `ACCEPTED`, with the price and the deposit held; no job handles it.
-- **The lender never answers the return check**: the rental stays `RETURNED`, with the deposit held; no job handles it.
+- **The listing of a lost item** is unpublished when the item is lost (#840). If the lender publishes it again, `autoCancelRentals` still counts the `LOST` rental as an item not back and cancels each later rental of it on its pickup day: for now they need a new listing.
+- **A missed pickup the lender caused**: the server cannot tell who did not show up, so the lender is paid all the same, and the borrower can neither cancel on the pickup day nor open a dispute.

@@ -49,7 +49,7 @@ A split in percent rarely gives whole PolyPoints. The borrower's share is rounde
 - `proposals` is a list inside the dispute, oldest first. A server timestamp is not allowed inside a list, so each proposal's `createdAt` comes from the Function's clock.
 - A dispute holds at most 500 proposals (`MAX_PROPOSALS`). A real negotiation never comes close; the cap stops a script or a bug from growing the document towards Firestore's 1 MiB limit, which would block every write to it.
 - Proposing the split already on the table is refused, so the history never holds two identical proposals in a row.
-- `openDispute` is idempotent: if the dispute already exists, the call succeeds and changes nothing, so an answer lost on the way is harmless. It is refused once the lender's "Item is fine" won the race (`RENTAL_CHANGED`).
+- `openDispute` is idempotent: if the dispute already exists, the call succeeds and changes nothing, so an answer lost on the way is harmless. It is refused once the lender's "Item is fine" won the race (`RENTAL_CHANGED`), and once the lender's 48 hours after the return scan are over (#827): the rental then closes as fine, even if the hourly `closeUncheckedReturns` has not run yet.
 - `agreedAt`, not `stage`, tells whether a dispute is settled: an agreement leaves `stage` where it was.
 - The last stage used to be `COURT`. `renameCourtStage.ts` is a one-off script that renames the disputes stored under it to `ADMIN_REVIEW`; without it, the app refuses to read them, as it refuses an unknown stage.
 

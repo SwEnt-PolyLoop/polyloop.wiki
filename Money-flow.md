@@ -129,6 +129,18 @@ Either participant can cancel until the day before the pickup (`cancelRental`; f
 
 The dates leave the listing's `bookedRanges`, and both QR codes are deleted.
 
+**Missed pickup** (#819). An accepted rental nobody picked up is cancelled by the same hourly job from midnight at the start of the second day after its pickup day, once a pickup scanned offline can no longer sync (`cancelMissedPickups`, `rental/missedPickup.ts`). The borrower kept the days blocked, so the lender is paid the price as at pickup (4.5), and only the deposit goes back:
+
+| | |
+| --- | --- |
+| **Borrower** | `heldForRentals −P`; the deposit back: `heldAsDeposits −D`, `available +D`; row `DEPOSIT_RELEASED +D` |
+| **Lender** | `available +P`; row `RENTAL_PAYMENT +P` at `rental_payment_<rentalId>` |
+| **Rental** | `CANCELLED` with `missedPickup: true` |
+
+Everything comes back instead (as a normal cancel) when the item was not back from an earlier rental, when the pickup day is before 16 Dec 2026 (`MISSED_PICKUP_CHARGED_FROM`, the day the rule was deployed), or for an old request whose price was never held and that the borrower's balance does not cover.
+
+**Early return** (#844). The lender can accept that the item comes back before the last day (`acceptEarlyReturn`). No money moves: the price of the unused days is not given back, and the deposit is settled at the return check as usual (4.9).
+
 ### 4.7 Late return: fees from the deposit
 
 The scheduled `chargeLateFees` runs at **00:00 and 01:00 in Zurich** (the second run is a safety net). Day 1 is the day after the rental's last day; a return scanned on the last day is on time.
@@ -151,6 +163,7 @@ From **day 4**, at midnight in Zurich, the same job charges any missing fees, th
 | **Borrower** | `heldAsDeposits −rest`, where rest = `D − lateFees` (at least 0) |
 | **Lender** | `available +rest`; row `DEPOSIT_FORFEITED +rest` at `deposit_forfeited_<rentalId>` (none when the rest is 0) |
 | **Rental** | `LOST`; the return QR code is deleted, and a later return scan is refused |
+| **Listing** | unpublished (`DRAFT`, #840), so nobody requests an item that is gone |
 
 In all, the lender receives exactly the deposit.
 
@@ -161,6 +174,7 @@ The deposit left after late fees, `D − lateFees`, is settled by one shared ste
 | How the rental closes | Function | Where the deposit left goes |
 | --- | --- | --- |
 | The lender answers "Item is fine" after the return scan | `confirmReturnOk` | All of it back to the borrower: row `DEPOSIT_RELEASED` at `deposit_released_<rentalId>` |
+| The lender does not answer the return check within 48 hours of the return scan (#827) | `closeUncheckedReturns` (hourly), or `openDispute` if "Flag damage" comes after the 48 hours | All of it back to the borrower, as for "Item is fine" |
 | Both agree on a split in direct settlement | `acceptSplit` | Split: the borrower's share **rounded down**, the lender gets the rest; one `DEPOSIT_SPLIT` row at `deposit_split_<rentalId>` for each side that receives PolyPoints |
 | Both accept Gemini's proposed split | `acceptLlmProposal` | Split, as above |
 | An admin decides the split, after the LLM proposal is rejected (admin review) | `applyAdminDecision` | Split, as above, and stores `adminDecision` on the dispute |
@@ -189,11 +203,12 @@ The borrower paid 60 PP for the rental and 22 PP of late fees (120 − 38 = 82),
 | Wallet steps shared by every Function (read, funds check, holds, releases, settlement) | `functions/src/wallet/wallet.ts` |
 | Request, offer, counteroffer, accept, decline, expiry | `functions/src/rental/requestRental.ts`, `functions/src/negotiation/` (`negotiation.ts`, `makeOffer.ts`, `respondToOffer.ts`, `declineRequest.ts`, `expireOffers.ts`), `functions/src/shared/rentalRules.ts` |
 | Pickup payment | `functions/src/handover/confirmHandover.ts`, `functions/src/wallet/payLender.ts` |
-| Cancelling | `functions/src/rental/` (`cancel.ts`, `cancelRental.ts`, `autoCancel.ts`, `autoCancelRentals.ts`) |
+| Cancelling | `functions/src/rental/` (`cancel.ts`, `cancelRental.ts`, `autoCancel.ts`, `autoCancelRentals.ts`, `missedPickup.ts`) |
 | Late fees and lost items | `functions/src/rental/` (`lateFees.ts`, `chargeLateFees.ts`, `lostItem.ts`) |
-| Closing | `functions/src/handover/confirmReturnOk.ts`, `functions/src/dispute/` (`acceptSplit.ts`, `acceptLlmProposal.ts`, `applyAdminDecision.ts`, `adminDecision.ts`) |
+| Early return | `functions/src/handover/` (`earlyReturn.ts`, `acceptEarlyReturn.ts`) |
+| Closing | `functions/src/handover/confirmReturnOk.ts`, `functions/src/handover/returnCheckDeadline.ts`, `functions/src/dispute/` (`acceptSplit.ts`, `acceptLlmProposal.ts`, `applyAdminDecision.ts`, `adminDecision.ts`) |
 | Tests (Jest, on the Firestore emulator) | `functions/test/<feature>/` (mirroring `functions/src/<feature>/`, shared fixtures in `functions/test/fixtures/`) |
 | The app side (read-only wallet, recharges through the Function) | `app/src/main/java/com/swent/polyloop/model/wallet/` |
 
 ---
-_Page written with the help of Claude Code, from `docs/ARCHITECTURE.md` and the code in `functions/src/` on `main`, as of 10 Dec 2026._
+_Page written with the help of Claude Code, from `docs/ARCHITECTURE.md` and the code in `functions/src/` on `main`, as of 10 Dec 2026, updated on 17 Dec 2026 for #819, #827, #840 and #844._
